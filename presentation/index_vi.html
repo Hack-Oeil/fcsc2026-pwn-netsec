@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head lang="vi">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Các thử thách CTF của Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Thử thách #672</h3>
+                            <h2 class="section-title">netsec</h2>
+                            <p>
+Bạn được giao nhiệm vụ thực hiện một bài tập red team nhắm vào một doanh nghiệp lớn. Sau nhiều ngày xâm nhập vào mạng lưới của mục tiêu, bạn đã tiến rất gần đến việc hoàn thành mục tiêu. Việc duy nhất còn lại là truy cập vào máy chủ trung tâm của công ty để thành công, nhưng không may là máy chủ này dường như bất khả xâm phạm.
+<br /><br />
+Manh mối duy nhất của bạn để xâm nhập vào máy này là một dịch vụ bí ẩn đang lắng nghe trên cổng 1337. May mắn thay, trong quá trình xâm nhập, trước đó bạn đã phát hiện ra tệp <code>netsec.tar.xz</code> dường như là bản sao lưu từ máy chủ này.
+<br /><br />
+Để truy cập thử thách, hãy kết nối qua SSH bên trong mạng nội bộ của doanh nghiệp: <code>ssh -p 4000 ctf@localhost</code>.
+<br /><br />
+Sau khi kết nối, máy chủ mục tiêu có thể được truy cập tại địa chỉ <code>192.168.2.2</code> trên cổng <code>1337</code>: <code>nc 192.168.2.2 1337</code>.
+                            </p>
+                            <h4>Tệp cần nghiên cứu:</h4>
+                            <p>../files/netsec.tar.xz</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Liên kết chính thức:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/pwn/fcsc2026-pwn-netsec/">https://hackropole.fr/fr/challenges/pwn/fcsc2026-pwn-netsec/</a>
+                                <br />
+                                Tác giả: Quanthor_ic
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Học tập</h3>
+                            <h2 class="section-title">Tài liệu và Video</h2>
+                            <p class="section-subtitle">
+                                Hiện tại chưa có tài liệu
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Trợ giúp</h3>
+                            <h2 class="section-title">Lời khuyên và gợi ý</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Chủ đề trên Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Cuộn lên đầu trang" title="Về đầu trang"></a>
+    </div>
+</body>
+
+</html>

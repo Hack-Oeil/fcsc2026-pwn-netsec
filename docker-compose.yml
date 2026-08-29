@@ -1,0 +1,20 @@
+services:
+  ssh-672.cyrhades.fr:
+    container_name: ssh-672
+    build:
+      context: ./.docker/ssh
+      args:
+        LANGUAGE: ${LANGUAGE:-fr}
+    labels:
+      ho.ctf.cyrhades: "challenge"
+      ho.ctf.cyrhades.webssh: "1"
+    environment:
+      SSH_HOSTNAME: "ssh-672.cyrhades.fr"
+      SSH_PORT: 22
+      SSH_USERNAME: "cyrhades"
+      SSH_PASSWORD: "secret"
+    restart: unless-stopped
+  netsec.cyrhades.fr:
+    image: anssi/fcsc2026-pwn-netsec:latest
+    tmpfs:
+      - /fcsc

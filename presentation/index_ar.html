@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head lang="ar">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - تحديات Cyrhades في CTF</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+    <style>
+        /* RTL Support for Arabic */
+        html[dir="rtl"] body,
+        html[dir="rtl"] div,
+        html[dir="rtl"] dl,
+        html[dir="rtl"] dt,
+        html[dir="rtl"] dd,
+        html[dir="rtl"] ul,
+        html[dir="rtl"] ol,
+        html[dir="rtl"] li,
+        html[dir="rtl"] h1,
+        html[dir="rtl"] h2,
+        html[dir="rtl"] h3,
+        html[dir="rtl"] h4,
+        html[dir="rtl"] h5,
+        html[dir="rtl"] h6,
+        html[dir="rtl"] pre,
+        html[dir="rtl"] form,
+        html[dir="rtl"] blockquote,
+        html[dir="rtl"] th,
+        html[dir="rtl"] td,
+        html[dir="rtl"] p {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+
+        html[dir="rtl"] [class*='col-'] {
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>التحدي #672</h3>
+                            <h2 class="section-title">netsec</h2>
+                            <p>
+أنت مكلف بإجراء تمرين فريق أحمر (Red Team) على شركة كبرى. بعد أيام عديدة قضيتها في اختراق شبكة هدفك، أصبحت على بعد خطوات قليلة من تحقيق هدفك. كل ما تبقى هو الوصول إلى الخادم المركزي للشركة للنجاح، ولكن لسوء الحظ يبدو منيعاً.
+<br /><br />
+دليلك الوحيد لاختراق هذا الجهاز هو خدمة غامضة تستمع على المنفذ 1337. لحسن الحظ، أثناء عملية الاختراق، اكتشفت سابقاً الملف <code>netsec.tar.xz</code> الذي يبدو أنه نسخة احتياطية من هذا الخادم.
+<br /><br />
+للوصول إلى التحدي، اتصل عبر SSH داخل شبكة الشركة: <code>ssh -p 4000 ctf@localhost</code>.
+<br /><br />
+بمجرد الاتصال، يمكن الوصول إلى الخادم المستهدف على العنوان <code>192.168.2.2</code> عبر المنفذ <code>1337</code>: <code>nc 192.168.2.2 1337</code>.
+                            </p>
+                            <h4>الملف للدراسة:</h4>
+                            <p>../files/netsec.tar.xz</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                الرابط الرسمي:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/pwn/fcsc2026-pwn-netsec/">https://hackropole.fr/fr/challenges/pwn/fcsc2026-pwn-netsec/</a>
+                                <br />
+                                المؤلف: Quanthor_ic
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>التعلم</h3>
+                            <h2 class="section-title">الوثائق ومقاطع الفيديو</h2>
+                            <p class="section-subtitle">
+                                لا توجد وثائق في الوقت الحالي
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>المساعدة</h3>
+                            <h2 class="section-title">نصائح وإرشادات</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">موضوع على Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى"></a>
+    </div>
+</body>
+
+</html>

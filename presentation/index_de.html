@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head lang="de">
+    <meta charset="UTF-8">
+    <!--Page Title-->
+    <title>Hack-Oeil - Die CTFs von Cyrhades</title>
+    <!--Meta Keywords and Description-->
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="shortcut icon" href="./assets/images/favicon.ico" title="Favicon" />
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <script src="./assets/js/highlight.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Vérifie si la fenêtre est dans une iframe
+            if (window.self !== window.top) {
+                document.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', (event) => {
+                        const a = event.target.closest('a[href^="http"]');
+                        if (a) {
+                            event.preventDefault();
+                            window.parent.postMessage({
+                                type: "open-external",
+                                url: a.href
+                            }, "*");
+                        }
+                    });
+                });
+            }
+            // Active la coloration syntaxique :
+            if (window.hljs) {
+                hljs.highlightAll();
+            } else {
+                console.error("Highlight.js non chargé !");
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div id="wrapper">
+        <!--Main Content Area-->
+        <main id="content">
+            <!--Ctf-->
+            <section class="ctf scrollto">
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Herausforderung #672</h3>
+                            <h2 class="section-title">netsec</h2>
+                            <p>
+Sie sind beauftragt, eine Red-Team-Übung für ein großes Unternehmen durchzuführen. Nach vielen Tagen, die Sie damit verbracht haben, in das Netzwerk Ihres Ziels einzudringen, stehen Sie kurz vor Ihrem Ziel. Sie müssen nur noch auf den zentralen Server des Unternehmens zugreifen, um erfolgreich zu sein, aber leider scheint dieser unüberwindbar zu sein.
+<br /><br />
+Ihr einziger Anhaltspunkt, um diese Maschine zu kompromittieren, ist ein mysteriöser Dienst, der auf Port 1337 lauscht. Glücklicherweise haben Sie während Ihres Eindringens zuvor die Datei <code>netsec.tar.xz</code> entdeckt, die ein Backup von diesem Server zu sein scheint.
+<br /><br />
+Um auf die Challenge zuzugreifen, verbinden Sie sich per SSH im Unternehmensnetzwerk: <code>ssh -p 4000 ctf@localhost</code>.
+<br /><br />
+Sobald Sie verbunden sind, ist der Zielserver unter der Adresse <code>192.168.2.2</code> auf Port <code>1337</code> erreichbar: <code>nc 192.168.2.2 1337</code>.
+                            </p>
+                            <h4>Zu untersuchende Datei:</h4>
+                            <p>../files/netsec.tar.xz</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>FCSC 2025</h3>
+                            <h2 class="section-title">Hackropole</h2>
+                            <p class="section-subtitle">
+                                Offizieller Link:
+                                <a target="_blank" href="https://hackropole.fr/fr/challenges/pwn/fcsc2026-pwn-netsec/">https://hackropole.fr/fr/challenges/pwn/fcsc2026-pwn-netsec/</a>
+                                <br />
+                                Autor: Quanthor_ic
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Lernen</h3>
+                            <h2 class="section-title">Dokumentationen und Videos</h2>
+                            <p class="section-subtitle">
+                                Zurzeit keine Dokumentation verfügbar
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="row clearfix">
+                    <div class="col-1">
+                        <div class="section-heading">
+                            <h3>Hilfe</h3>
+                            <h2 class="section-title">Tipps und Hinweise</h2>
+                            <p class="section-subtitle">
+                                <a target="_blank"
+                                    href="https://discord.com/channels/1175764392307077120/1175764601716092948">Thread auf Discord</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <!--End of Ctf-->
+        </main>
+        <!--End Main Content Area-->
+
+        <a id="scrollUp" href="#wrapper" style="position: fixed; z-index: 1000;"
+            aria-label="Nach oben scrollen" title="Nach oben"></a>
+    </div>
+</body>
+
+</html>
